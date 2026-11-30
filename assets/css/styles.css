@@ -1418,7 +1418,7 @@ img {
 
 .spec-table th,
 .spec-table td {
-  padding: 8px 12px;
+  padding: 10px 14px;
   border: 1px solid var(--border);
   text-align: left;
 }
@@ -1728,6 +1728,8 @@ textarea.form-control {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
 }
 
 /* Modal */
@@ -1940,15 +1942,16 @@ textarea.form-control {
     padding: 20px 16px;
   }
 
-  .footer-main {
+  .footer-main,
+  .footer-bottom-inner {
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
   }
 
   .spec-table th,
   .spec-table td {
-    padding: 7px 9px;
-    font-size: 0.84rem;
+    padding: 9px 11px;
+    font-size: 0.85rem;
     word-break: break-word;
   }
 
@@ -2306,10 +2309,10 @@ textarea.form-control {
   color-scheme: dark;
   --bg: #0b1220;
   --surface: #111b2e;
-  --surface-alt: #16233b;
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
-  --border: #253654;
+  --surface-alt: #182640;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --border: #2c3f62;
   --primary-light: #1a2d4a;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -2442,7 +2445,8 @@ textarea.form-control {
 
 :root[data-theme="dark"] .spec-table th,
 :root[data-theme="dark"] .bank-details-list,
-:root[data-theme="dark"] .faq-item {
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .sector-pill {
   background: var(--surface-alt);
   border-color: var(--border);
 }
