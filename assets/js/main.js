@@ -7,73 +7,93 @@
 
   var CATALOG_INDEX = [
     {
-      title: "Rope Suspended Platform On Rent",
-      category: "Rental Service",
+      title: "ZLP 800 Rope Suspended Platform On Rent (7.5 m)",
+      category: "Rental Service • 800 Kg Capacity",
       url: "rental-platforms.html#rope-suspended-platform",
     },
     {
-      title: "ZLP 800 Galvanized Suspended Cradle Rental",
-      category: "Rental Service",
+      title: "Galvanized ZLP 800 Facade & Painting Cradle",
+      category: "Rental Service • Coastal Rust-Resistant",
       url: "rental-platforms.html#zlp800-galvanized-cradle",
     },
     {
-      title: "Double Deck & Corner Suspended Platform",
-      category: "Rental Service",
+      title: "90° L-Shaped Corner & Double Deck Platform",
+      category: "Special Access • Glazing & Cladding",
       url: "rental-platforms.html#double-deck-platform",
     },
     {
-      title: "ZLP 630 Compact Lift Duct Cradle Rental",
-      category: "Rental Service",
+      title: "ZLP 630 & Compact Lift Duct / Chimney Cradle",
+      category: "Compact Access • 250 Kg – 630 Kg",
       url: "rental-platforms.html#zlp630-compact-cradle",
     },
     {
-      title: "Cradle Machine 75m - 150m Rental & Setup",
-      category: "Cradle Machine",
+      title: "Cradle Machine Assembly (75 m – 200 m Height)",
+      category: "Cradle Machine • LTD 80 Hoists",
       url: "cradle-machines.html#cradle-machine-zlp800",
     },
     {
-      title: "LTD8 Electric Hoist & Centrifugal Safety Lock",
-      category: "Hoist & Safety",
+      title: "LTD 80 Electric Hoist (8.0 kN) & LSA 30 Safety Lock",
+      category: "Hoist & Safety • 3°–8° Anti-Tilt Lock",
       url: "cradle-machines.html#hoist-safety-lock",
     },
     {
-      title: "3-Phase Control Panel & Overload Limiter",
-      category: "Control System",
+      title: "3-Phase IP-Rated Control Panel & 9.1 mm Wire Ropes",
+      category: "Electrical & Ropes • 36V Safe Control",
       url: "cradle-machines.html#control-panel",
     },
     {
-      title: "Facade Access Suspended Platform System",
-      category: "Facade Access",
+      title: "High-Rise Facade Glazing & ACP Cladding Access",
+      category: "Facade Access • Turnkey Commissioning",
       url: "facade-access.html#facade-access-system",
     },
     {
-      title: "Roof Outrigger Rigging & Counterweight Kit",
-      category: "Roof Rigging",
+      title: "Roof Suspension Outriggers & 1000 Kg Counterweights",
+      category: "Roof Rigging • Parapet & Terrace Setup",
       url: "facade-access.html#roof-rigging-system",
+    },
+    {
+      title: "Company Profile, PDI Inspection & GSTIN 27CDTPD1536Q1ZX",
+      category: "About Jayshri Enterprises",
+      url: "profile.html",
     },
   ];
 
-  // Mobile menu toggle
+  // Mobile menu toggle with aria-expanded
   document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var targetId = btn.getAttribute("data-nav-toggle");
       var nav = document.getElementById(targetId);
       if (nav) {
-        nav.classList.toggle("open");
+        var isOpen = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
       }
     });
   });
 
-  // Client-side search suggest
+  // Safe DOM-based client-side search suggest (no innerHTML injection)
   document.querySelectorAll("[data-search-input]").forEach(function (input) {
     var box = input.parentElement.querySelector("[data-search-suggest]");
     if (!box) return;
 
+    function createSuggestLink(href, titleText, subText) {
+      var a = document.createElement("a");
+      a.href = href;
+      var strong = document.createElement("strong");
+      strong.textContent = titleText;
+      var span = document.createElement("span");
+      span.textContent = subText;
+      a.appendChild(strong);
+      a.appendChild(span);
+      return a;
+    }
+
     function renderMatches(query) {
       var q = query.trim().toLowerCase();
+      while (box.firstChild) {
+        box.removeChild(box.firstChild);
+      }
       if (!q) {
         box.classList.remove("open");
-        box.innerHTML = "";
         return;
       }
       var matches = CATALOG_INDEX.filter(function (item) {
@@ -83,24 +103,17 @@
         );
       });
       if (!matches.length) {
-        box.innerHTML =
-          '<a href="enquiry.html"><strong>Request Custom Equipment</strong><span>Ask Jayshri Enterprises on +91 ' +
-          BUSINESS_PHONE +
-          "</span></a>";
+        box.appendChild(
+          createSuggestLink(
+            "enquiry.html",
+            "Request Custom Platform Configuration",
+            "Call or WhatsApp Jayshri Enterprises (+91 " + BUSINESS_PHONE + ")"
+          )
+        );
       } else {
-        box.innerHTML = matches
-          .map(function (item) {
-            return (
-              '<a href="' +
-              item.url +
-              '"><strong>' +
-              item.title +
-              "</strong><span>" +
-              item.category +
-              "</span></a>"
-            );
-          })
-          .join("");
+        matches.forEach(function (item) {
+          box.appendChild(createSuggestLink(item.url, item.title, item.category));
+        });
       }
       box.classList.add("open");
     }
@@ -115,6 +128,12 @@
       }
     });
 
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        box.classList.remove("open");
+      }
+    });
+
     document.addEventListener("click", function (e) {
       if (!input.parentElement.contains(e.target)) {
         box.classList.remove("open");
@@ -122,20 +141,28 @@
     });
   });
 
-  // Hero slider
+  // Hero slider with prev/next, dots, pause-on-hover, and reduced-motion check
+  var heroSliderCol = document.querySelector(".hero-slider-col");
   var heroSlides = document.querySelectorAll(".hero-slide");
   var heroDots = document.querySelectorAll(".hero-dot");
   if (heroSlides.length) {
     var currentSlide = 0;
     var slideTimer = null;
+    var prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function showSlide(index) {
       currentSlide = (index + heroSlides.length) % heroSlides.length;
       heroSlides.forEach(function (s, i) {
-        s.classList.toggle("active", i === currentSlide);
+        var active = i === currentSlide;
+        s.classList.toggle("active", active);
+        s.setAttribute("aria-hidden", String(!active));
       });
       heroDots.forEach(function (d, i) {
-        d.classList.toggle("active", i === currentSlide);
+        var active = i === currentSlide;
+        d.classList.toggle("active", active);
+        d.setAttribute("aria-pressed", String(active));
       });
     }
 
@@ -146,16 +173,132 @@
       });
     });
 
+    var prevBtn = document.querySelector("[data-hero-prev]");
+    var nextBtn = document.querySelector("[data-hero-next]");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        showSlide(currentSlide - 1);
+        restartAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        showSlide(currentSlide + 1);
+        restartAuto();
+      });
+    }
+
+    function stopAuto() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
     function restartAuto() {
-      if (slideTimer) clearInterval(slideTimer);
+      stopAuto();
+      if (prefersReducedMotion) return;
       slideTimer = setInterval(function () {
         showSlide(currentSlide + 1);
-      }, 4500);
+      }, 5000);
     }
+
+    if (heroSliderCol) {
+      heroSliderCol.addEventListener("mouseenter", stopAuto);
+      heroSliderCol.addEventListener("mouseleave", restartAuto);
+      heroSliderCol.addEventListener("focusin", stopAuto);
+      heroSliderCol.addEventListener("focusout", restartAuto);
+    }
+
+    showSlide(0);
     restartAuto();
   }
 
-  // Thumbnail image switcher on detail pages
+  // Interactive Platform Selector / Configurator
+  var selectorWrap = document.querySelector("[data-platform-selector]");
+  if (selectorWrap) {
+    var workEl = selectorWrap.querySelector("[data-sel-work]");
+    var heightEl = selectorWrap.querySelector("[data-sel-height]");
+    var spanEl = selectorWrap.querySelector("[data-sel-span]");
+    var durationEl = selectorWrap.querySelector("[data-sel-duration]");
+    var recTitleEl = selectorWrap.querySelector("[data-rec-title]");
+    var recDescEl = selectorWrap.querySelector("[data-rec-desc]");
+    var recModelEl = selectorWrap.querySelector("[data-rec-model]");
+    var recHoistEl = selectorWrap.querySelector("[data-rec-hoist]");
+    var recRopeEl = selectorWrap.querySelector("[data-rec-rope]");
+    var recWeightEl = selectorWrap.querySelector("[data-rec-weight]");
+    var recQuoteBtn = selectorWrap.querySelector("[data-rec-quote-btn]");
+
+    function updateRecommendation() {
+      var work = workEl ? workEl.value : "painting";
+      var height = heightEl ? heightEl.value : "100";
+      var span = spanEl ? spanEl.value : "7.5";
+      var duration = durationEl ? durationEl.value : "2 Months";
+
+      var model = "ZLP 800 Galvanized";
+      var hoist = "LTD 80 (2 x 1.8 kW)";
+      var counterweight = "1000 Kg (40 x 25 Kg)";
+      var title = "ZLP 800 Modular Suspended Platform (" + span + " m)";
+      var desc =
+        "Hot-dip galvanized modular deck with twin LTD 80 traction hoists and LSA 30 anti-tilt safety locks.";
+
+      if (work === "corner" || span === "corner") {
+        model = "ZLP 800 L-Shaped Corner";
+        title = "90° L-Shaped Corner Suspended Platform";
+        desc =
+          "Continuous wrap-around corner cradle ideal for high-rise curtain-wall glazing and column cladding without re-rigging.";
+      } else if (work === "shaft" || span === "2.0") {
+        model = "ZLP 630 / Compact";
+        hoist = "LTD 63 / LTD 80 (2 x 1.5 kW)";
+        counterweight = "750 – 900 Kg";
+        title = "ZLP 630 Compact Lift Shaft & Duct Cradle";
+        desc =
+          "Narrow-footprint suspended basket engineered for elevator shafts, ducts, chimneys, and tight recesses.";
+      } else if (work === "double") {
+        model = "Double-Deck 1000 Kg";
+        hoist = "LTD 10 (2 x 2.2 kW)";
+        counterweight = "1200 Kg (48 x 25 Kg)";
+        title = "Double-Deck Facade Access Platform";
+        desc =
+          "Dual-tier suspended frame allowing upper and lower crews to seal, glaze, or paint simultaneously.";
+      }
+
+      var ropeLen = parseInt(height, 10) + 15;
+      var ropeSpec = ropeLen + " m x 4 Ropes (9.1 mm GI)";
+
+      if (recTitleEl) recTitleEl.textContent = title;
+      if (recDescEl) recDescEl.textContent = desc;
+      if (recModelEl) recModelEl.textContent = model;
+      if (recHoistEl) recHoistEl.textContent = hoist;
+      if (recRopeEl) recRopeEl.textContent = ropeSpec;
+      if (recWeightEl) recWeightEl.textContent = counterweight;
+
+      if (recQuoteBtn) {
+        recQuoteBtn.setAttribute(
+          "data-open-quote",
+          title + " — " + height + "m Height (" + duration + ")"
+        );
+        recQuoteBtn.setAttribute(
+          "data-prefill-details",
+          "Requirement: " +
+            title +
+            " | Height: " +
+            height +
+            " m (" +
+            ropeSpec +
+            ") | Duration: " +
+            duration
+        );
+      }
+    }
+
+    [workEl, heightEl, spanEl, durationEl].forEach(function (el) {
+      if (el) el.addEventListener("change", updateRecommendation);
+    });
+    updateRecommendation();
+  }
+
+  // Thumbnail image switcher on detail pages + lightbox zoom
   document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
     var mainImg = gallery.querySelector("[data-gallery-main]");
     var thumbs = gallery.querySelectorAll("[data-gallery-thumb]");
@@ -181,54 +324,131 @@
     }
   });
 
-  // Quote Modal & Lightbox helpers
+  // Standalone clickable lightbox images (e.g. system schematic)
+  document.querySelectorAll("[data-lightbox-img]").forEach(function (wrap) {
+    wrap.addEventListener("click", function () {
+      var img = wrap.tagName === "IMG" ? wrap : wrap.querySelector("img");
+      if (img) {
+        openLightbox(img.src, img.alt);
+      }
+    });
+  });
+
+  // Quote Modal & Lightbox helpers with keyboard focus management
   var quoteModal = document.getElementById("quote-modal");
   var quoteItemInput = document.getElementById("modal-item");
+  var quoteDetailsInput = quoteModal
+    ? quoteModal.querySelector("[name='details']")
+    : null;
   var lightboxModal = document.getElementById("lightbox-modal");
   var lightboxImg = document.getElementById("lightbox-img");
+  var lastFocusedEl = null;
 
-  window.openQuoteModal = function (itemName) {
+  function resetFormUI(form) {
+    if (!form) return;
+    var resultBox = form.querySelector("[data-result-box]");
+    var formFields = form.querySelector("[data-form-fields]");
+    if (resultBox) resultBox.classList.remove("visible");
+    if (formFields) formFields.style.display = "block";
+    form.querySelectorAll(".form-error").forEach(function (err) {
+      err.classList.remove("visible");
+    });
+  }
+
+  window.openQuoteModal = function (itemName, detailsPrefill) {
     if (!quoteModal) return;
+    lastFocusedEl = document.activeElement;
+    var form = quoteModal.querySelector("[data-enquiry-form]");
+    resetFormUI(form);
     if (quoteItemInput) {
       quoteItemInput.value = itemName || "Rope Suspended Platform Rental";
     }
-    var resultBox = quoteModal.querySelector("[data-result-box]");
-    var formFields = quoteModal.querySelector("[data-form-fields]");
-    if (resultBox) resultBox.classList.remove("visible");
-    if (formFields) formFields.style.display = "block";
+    if (quoteDetailsInput && detailsPrefill) {
+      quoteDetailsInput.value = detailsPrefill;
+    }
     quoteModal.classList.add("open");
+    var firstInput = quoteModal.querySelector("[name='name']");
+    if (firstInput) firstInput.focus();
   };
 
   function openLightbox(src, alt) {
     if (!lightboxModal || !lightboxImg) return;
+    lastFocusedEl = document.activeElement;
     lightboxImg.src = src;
-    lightboxImg.alt = alt || "Suspended Platform";
+    lightboxImg.alt = alt || "JCE Suspended Platform Equipment";
     lightboxModal.classList.add("open");
+    var closeBtn = lightboxModal.querySelector("[data-close-modal]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove("open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   document.querySelectorAll("[data-open-quote]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      openQuoteModal(btn.getAttribute("data-open-quote"));
+      openQuoteModal(
+        btn.getAttribute("data-open-quote"),
+        btn.getAttribute("data-prefill-details")
+      );
     });
   });
 
   document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var modal = btn.closest(".modal-backdrop");
-      if (modal) modal.classList.remove("open");
+      closeModal(btn.closest(".modal-backdrop"));
     });
   });
 
   document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
     backdrop.addEventListener("click", function (e) {
       if (e.target === backdrop) {
-        backdrop.classList.remove("open");
+        closeModal(backdrop);
       }
     });
   });
 
-  // Static enquiry form handler (generates mailto + WhatsApp links)
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
+        closeModal(m);
+      });
+    }
+  });
+
+  // Static enquiry form handler with strict Indian phone validation, copy & reset
+  function normalizeIndianPhone(raw) {
+    var digits = (raw || "").replace(/\D/g, "");
+    if (digits.length === 12 && digits.indexOf("91") === 0) {
+      digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.indexOf("0") === 0) {
+      digits = digits.slice(1);
+    }
+    return digits;
+  }
+
   document.querySelectorAll("[data-enquiry-form]").forEach(function (form) {
+    var editBtn = form.querySelector("[data-edit-enquiry]");
+    if (editBtn) {
+      editBtn.addEventListener("click", function () {
+        resetFormUI(form);
+      });
+    }
+
+    form.querySelectorAll("input, textarea, select").forEach(function (ctrl) {
+      ctrl.addEventListener("input", function () {
+        var name = ctrl.getAttribute("name");
+        if (!name) return;
+        var err = form.querySelector("[data-err='" + name + "']");
+        if (err) err.classList.remove("visible");
+      });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -240,32 +460,38 @@
       var detailsEl = form.querySelector("[name='details']");
 
       var valid = true;
-      function setErr(field, errName, show) {
+      function setErr(errName, show) {
         var err = form.querySelector("[data-err='" + errName + "']");
         if (err) err.classList.toggle("visible", show);
         if (show) valid = false;
       }
 
       var nameVal = nameEl ? nameEl.value.trim() : "";
-      var phoneVal = phoneEl ? phoneEl.value.replace(/\D/g, "") : "";
+      var phoneDigits = normalizeIndianPhone(phoneEl ? phoneEl.value : "");
       var emailVal = emailEl ? emailEl.value.trim() : "";
       var itemVal = itemEl ? itemEl.value.trim() : "Rope Suspended Platform Rental";
-      var locVal = locationEl ? locationEl.value.trim() : "Mumbai";
+      var locVal = locationEl ? locationEl.value.trim() : "";
       var detailsVal = detailsEl ? detailsEl.value.trim() : "";
 
-      setErr(nameEl, "name", nameVal.length < 2);
-      setErr(phoneEl, "phone", phoneVal.length < 10);
-      setErr(detailsEl, "details", detailsVal.length < 5);
+      var isValidPhone = /^[6-9]\d{9}$/.test(phoneDigits);
+      var isValidEmail =
+        !emailVal || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+
+      setErr("name", nameVal.length < 2);
+      setErr("phone", !isValidPhone);
+      setErr("email", !isValidEmail);
+      setErr("details", detailsVal.length < 5);
 
       if (!valid) return;
 
       var messageLines = [
-        "Rental Enquiry for Jayshri Enterprises",
-        "--------------------------------------",
-        "Service / Platform: " + itemVal,
-        "Name: " + nameVal,
-        "Phone: +91 " + phoneVal,
-        emailVal ? "Customer Email: " + emailVal : "",
+        "Rental Enquiry — Jayshri Enterprises (JCE)",
+        "GSTIN: 27CDTPD1536Q1ZX",
+        "------------------------------------------",
+        "Equipment / Service: " + itemVal,
+        "Customer Name: " + nameVal,
+        "Mobile: +91 " + phoneDigits,
+        emailVal ? "Email: " + emailVal : "",
         locVal ? "Site Location: " + locVal : "",
         "Requirement Details: " + detailsVal,
       ].filter(Boolean);
@@ -287,18 +513,43 @@
       if (resultBox) {
         var mailLink = resultBox.querySelector("[data-send-mail]");
         var waLink = resultBox.querySelector("[data-send-wa]");
+        var copyBtn = resultBox.querySelector("[data-copy-enquiry]");
+        var copyFeedback = resultBox.querySelector("[data-copy-feedback]");
         var summaryEl = resultBox.querySelector("[data-summary]");
+
         if (mailLink) mailLink.href = mailtoHref;
         if (waLink) waLink.href = waHref;
+        if (copyFeedback) copyFeedback.textContent = "";
+        if (copyBtn) {
+          copyBtn.onclick = function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bodyText).then(
+                function () {
+                  if (copyFeedback) {
+                    copyFeedback.textContent =
+                      "Enquiry details copied to clipboard.";
+                  }
+                },
+                function () {
+                  if (copyFeedback) {
+                    copyFeedback.textContent =
+                      "Unable to copy automatically. Use Email or WhatsApp.";
+                  }
+                }
+              );
+            }
+          };
+        }
+
         if (summaryEl) {
           summaryEl.textContent =
-            "Prepared enquiry for " +
+            "Prepared quote request for " +
             itemVal +
             " (" +
             nameVal +
             ", +91 " +
-            phoneVal +
-            "). Choose Email or WhatsApp below to send it directly to Jayshri Enterprises.";
+            phoneDigits +
+            "). Choose WhatsApp, Email, or Copy Details below to send it directly to Jayshri Enterprises.";
         }
         resultBox.classList.add("visible");
       }

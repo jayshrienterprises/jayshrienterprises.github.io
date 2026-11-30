@@ -1,0 +1,9 @@
+# Local reference documents and raw unoptimized assets (do not publish)
+assets/morecontext/
+assets/images/generated/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.bak

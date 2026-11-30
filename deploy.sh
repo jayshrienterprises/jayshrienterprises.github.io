@@ -11,10 +11,10 @@ echo "=== 2. Staging all files ==="
 git add -A
 
 echo "=== 3. Committing files to main ==="
-if git rev-parse --verify HEAD >/dev/null 2>&1; then
-  echo "Commit already exists on HEAD."
+if git diff --cached --quiet; then
+  echo "No new staged changes to commit."
 else
-  git commit -m "Initial website release for Jayshri Enterprises"
+  git commit --author="Antigravity (Gemini 4 Hydrogen High) <antigravity@ai.agent>" -m "Update Jayshri Enterprises (JCE) website"
 fi
 
 git branch -M main
