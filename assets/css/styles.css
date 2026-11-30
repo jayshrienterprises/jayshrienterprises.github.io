@@ -2215,6 +2215,7 @@ textarea.form-control {
 :root[data-theme="dark"] .breadcrumb,
 :root[data-theme="dark"] .section-card,
 :root[data-theme="dark"] .mini-card,
+:root[data-theme="dark"] .feature-tile,
 :root[data-theme="dark"] .product-card,
 :root[data-theme="dark"] .feature-box,
 :root[data-theme="dark"] .process-step,
@@ -2231,34 +2232,69 @@ textarea.form-control {
   border-color: var(--border);
 }
 
+:root[data-theme="dark"] .payment-qr-box,
+:root[data-theme="dark"] .product-thumb,
+:root[data-theme="dark"] .schematic-media {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .quote-callout {
+  background: var(--primary-light);
+  border-color: var(--border);
+}
+
 :root[data-theme="dark"] .brand-title,
 :root[data-theme="dark"] .section-heading,
 :root[data-theme="dark"] .hero-slide-caption h2,
 :root[data-theme="dark"] .mini-card h3,
+:root[data-theme="dark"] .mini-card-label,
+:root[data-theme="dark"] .catalog-card-title,
+:root[data-theme="dark"] .quote-callout-text,
+:root[data-theme="dark"] .selector-field label,
+:root[data-theme="dark"] .component-item h3,
+:root[data-theme="dark"] .feature-tile h3,
 :root[data-theme="dark"] .product-card h3,
+:root[data-theme="dark"] .product-info h2,
+:root[data-theme="dark"] .product-price-val,
 :root[data-theme="dark"] .feature-box h3,
 :root[data-theme="dark"] .process-step h3,
 :root[data-theme="dark"] .pricing-card h3,
 :root[data-theme="dark"] .legal-block h2,
+:root[data-theme="dark"] .legal-block h3,
+:root[data-theme="dark"] .enquiry-result-title,
+:root[data-theme="dark"] .payment-qr-caption,
+:root[data-theme="dark"] .search-suggest strong,
 :root[data-theme="dark"] .spec-table th,
 :root[data-theme="dark"] .bank-details-list strong {
   color: #f8fafc;
 }
 
 :root[data-theme="dark"] .brand-meta,
+:root[data-theme="dark"] .meta-pill,
 :root[data-theme="dark"] .meta-pill a,
 :root[data-theme="dark"] .hero-slide-caption p,
 :root[data-theme="dark"] .mini-card p,
+:root[data-theme="dark"] .feature-tile p,
+:root[data-theme="dark"] .process-step p,
 :root[data-theme="dark"] .product-card p,
 :root[data-theme="dark"] .pricing-points,
 :root[data-theme="dark"] .pricing-note,
+:root[data-theme="dark"] .sector-pill,
 :root[data-theme="dark"] .section-intro,
 :root[data-theme="dark"] .consent-check {
   color: #cbd5e1;
 }
 
-:root[data-theme="dark"] .breadcrumb a {
+:root[data-theme="dark"] .breadcrumb a,
+:root[data-theme="dark"] .consent-check a,
+:root[data-theme="dark"] .legal-block a {
   color: #93c5fd;
+}
+
+:root[data-theme="dark"] .price-tag,
+:root[data-theme="dark"] .pricing-price {
+  color: #fca5a5;
 }
 
 :root[data-theme="dark"] .trust-badge {
