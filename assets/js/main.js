@@ -58,6 +58,45 @@
     },
   ];
 
+  // Theme Toggle (Light / Dark Mode) persisted in localStorage
+  var THEME_KEY = "jce-theme";
+  function applyTheme(theme) {
+    var isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(isDark));
+      var iconEl = btn.querySelector(".theme-toggle-icon");
+      var labelEl = btn.querySelector(".theme-toggle-label");
+      if (iconEl) iconEl.textContent = isDark ? "\u2600" : "\u263E";
+      if (labelEl) labelEl.textContent = isDark ? "Light" : "Dark";
+    });
+  }
+
+  var savedTheme = "light";
+  try {
+    if (localStorage.getItem(THEME_KEY) === "dark") {
+      savedTheme = "dark";
+    }
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "light"
+          : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {}
+    });
+  });
+
   // Mobile menu toggle with aria-expanded
   document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
