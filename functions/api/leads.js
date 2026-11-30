@@ -58,6 +58,79 @@ function cleanText(value, maxLen) {
     .slice(0, maxLen);
 }
 
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+async function forwardLeadEmail(env, lead) {
+  if (!env.RESEND_API_KEY) return;
+
+  const subject = `New Rental Enquiry [JCE-${lead.referenceId}]: ${lead.equipment} (${lead.name})`;
+  const textBody = [
+    `Reference ID: JCE-${lead.referenceId}`,
+    `Submitted At (UTC): ${lead.createdAt}`,
+    `Source Page: ${lead.sourcePage}`,
+    `Equipment / Service: ${lead.equipment}`,
+    `Customer Name: ${lead.name}`,
+    `Mobile / WhatsApp: +91 ${lead.phone}`,
+    lead.email ? `Email: ${lead.email}` : "Email: Not provided",
+    lead.siteLocation ? `Site Location: ${lead.siteLocation}` : "Site Location: Not specified",
+    "",
+    "Requirement Details:",
+    lead.details,
+  ].join("\n");
+
+  const htmlBody = `
+<div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 600px; line-height: 1.5;">
+  <h2 style="margin: 0 0 12px; color: #14426b; border-bottom: 2px solid #ce1203; padding-bottom: 8px;">
+    New Rental Enquiry &mdash; JCE-${escapeHtml(lead.referenceId)}
+  </h2>
+  <table cellpadding="8" cellspacing="0" border="1" style="border-collapse: collapse; width: 100%; border-color: #d8e2ec; font-size: 14px;">
+    <tr><th align="left" style="background: #f8fafc; width: 170px;">Equipment / Service</th><td><strong>${escapeHtml(lead.equipment)}</strong></td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Customer Name</th><td>${escapeHtml(lead.name)}</td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Mobile / WhatsApp</th><td><a href="tel:+91${escapeHtml(lead.phone)}">+91 ${escapeHtml(lead.phone)}</a></td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Email</th><td>${lead.email ? `<a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a>` : "Not provided"}</td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Site Location</th><td>${lead.siteLocation ? escapeHtml(lead.siteLocation) : "Not specified"}</td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Requirement Details</th><td style="white-space: pre-wrap;">${escapeHtml(lead.details)}</td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Source Page</th><td>${escapeHtml(lead.sourcePage)}</td></tr>
+    <tr><th align="left" style="background: #f8fafc;">Timestamp (UTC)</th><td>${escapeHtml(lead.createdAt)}</td></tr>
+  </table>
+</div>`.trim();
+
+  const payload = {
+    from: "Jayshri Enterprises Website <noreply@jayshrienterprises.in>",
+    to: ["info@jayshrienterprises.in"],
+    subject,
+    text: textBody,
+    html: htmlBody,
+  };
+  if (lead.email) {
+    payload.reply_to = lead.email;
+  }
+
+  try {
+    const resp = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text();
+      console.error("Resend forwarding failed:", resp.status, errText);
+    }
+  } catch (err) {
+    console.error("Resend forwarding exception:", err);
+  }
+}
+
 export async function onRequestPost(ctx) {
   const { request, env } = ctx;
 
@@ -234,11 +307,27 @@ export async function onRequestPost(ctx) {
     );
   }
 
+  const referenceId = id.slice(0, 8).toUpperCase();
+  ctx.waitUntil(
+    forwardLeadEmail(env, {
+      referenceId,
+      createdAt,
+      sourcePage,
+      equipment,
+      name,
+      phone,
+      email,
+      siteLocation,
+      details,
+    })
+  );
+
   return jsonResponse(
     {
       ok: true,
-      referenceId: id.slice(0, 8).toUpperCase(),
+      referenceId,
       createdAt,
+      emailQueued: Boolean(env.RESEND_API_KEY),
     },
     201
   );
