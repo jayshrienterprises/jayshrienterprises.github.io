@@ -178,12 +178,11 @@ img {
 }
 
 .brand-logo {
-  width: 84px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   border-radius: 10px;
   background: #ffffff;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
 }
@@ -1973,7 +1972,7 @@ textarea.form-control {
   }
 
   .brand-logo {
-    width: 76px;
+    width: 58px;
     height: 58px;
   }
 
