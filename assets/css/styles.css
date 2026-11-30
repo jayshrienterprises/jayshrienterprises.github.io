@@ -2326,6 +2326,7 @@ textarea.form-control {
 :root[data-theme="dark"] .hero-slide-caption,
 :root[data-theme="dark"] .breadcrumb,
 :root[data-theme="dark"] .section-card,
+:root[data-theme="dark"] .product-detail-card,
 :root[data-theme="dark"] .mini-card,
 :root[data-theme="dark"] .feature-tile,
 :root[data-theme="dark"] .product-card,
@@ -2346,12 +2347,17 @@ textarea.form-control {
 
 :root[data-theme="dark"] .payment-qr-box,
 :root[data-theme="dark"] .product-thumb,
+:root[data-theme="dark"] .product-gallery-main,
+:root[data-theme="dark"] .hero-slide-img-wrap,
+:root[data-theme="dark"] .catalog-card-img,
+:root[data-theme="dark"] .modal-body-lightbox,
 :root[data-theme="dark"] .schematic-media {
   background: var(--surface-alt);
   border-color: var(--border);
 }
 
-:root[data-theme="dark"] .quote-callout {
+:root[data-theme="dark"] .quote-callout,
+:root[data-theme="dark"] .product-rate-bar {
   background: var(--primary-light);
   border-color: var(--border);
 }
@@ -2359,6 +2365,7 @@ textarea.form-control {
 :root[data-theme="dark"] .brand-title,
 :root[data-theme="dark"] .section-heading,
 :root[data-theme="dark"] .hero-slide-caption h2,
+:root[data-theme="dark"] .hero-slide-title,
 :root[data-theme="dark"] .mini-card h3,
 :root[data-theme="dark"] .mini-card-label,
 :root[data-theme="dark"] .catalog-card-title,
@@ -2368,7 +2375,9 @@ textarea.form-control {
 :root[data-theme="dark"] .feature-tile h3,
 :root[data-theme="dark"] .product-card h3,
 :root[data-theme="dark"] .product-info h2,
+:root[data-theme="dark"] .product-rate,
 :root[data-theme="dark"] .product-price-val,
+:root[data-theme="dark"] .faq-item summary,
 :root[data-theme="dark"] .feature-box h3,
 :root[data-theme="dark"] .process-step h3,
 :root[data-theme="dark"] .pricing-card h3,
@@ -2386,11 +2395,16 @@ textarea.form-control {
 :root[data-theme="dark"] .meta-pill,
 :root[data-theme="dark"] .meta-pill a,
 :root[data-theme="dark"] .hero-slide-caption p,
+:root[data-theme="dark"] .hero-slide-price,
 :root[data-theme="dark"] .mini-card p,
 :root[data-theme="dark"] .feature-tile p,
 :root[data-theme="dark"] .process-step p,
 :root[data-theme="dark"] .product-card p,
+:root[data-theme="dark"] .faq-item p,
+:root[data-theme="dark"] .catalog-card-desc,
+:root[data-theme="dark"] .component-item p,
 :root[data-theme="dark"] .pricing-points,
+:root[data-theme="dark"] .pricing-amount span,
 :root[data-theme="dark"] .pricing-note,
 :root[data-theme="dark"] .sector-pill,
 :root[data-theme="dark"] .section-intro,
@@ -2400,12 +2414,17 @@ textarea.form-control {
 
 :root[data-theme="dark"] .breadcrumb a,
 :root[data-theme="dark"] .consent-check a,
-:root[data-theme="dark"] .legal-block a {
+:root[data-theme="dark"] .section-card a:not(.btn),
+:root[data-theme="dark"] .product-detail-card a:not(.btn),
+:root[data-theme="dark"] .legal-block a:not(.btn) {
   color: #93c5fd;
 }
 
+:root[data-theme="dark"] .hero-slide-title span,
 :root[data-theme="dark"] .price-tag,
-:root[data-theme="dark"] .pricing-price {
+:root[data-theme="dark"] .pricing-amount,
+:root[data-theme="dark"] .pricing-price,
+:root[data-theme="dark"] .form-error-dark {
   color: #fca5a5;
 }
 
@@ -2428,10 +2447,29 @@ textarea.form-control {
   border-color: var(--border);
 }
 
+:root[data-theme="dark"] .spec-table tr:nth-child(odd),
+:root[data-theme="dark"] .spec-table tr:nth-child(odd) th,
+:root[data-theme="dark"] .spec-table tr:nth-child(odd) td {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .spec-table tr:nth-child(even),
+:root[data-theme="dark"] .spec-table tr:nth-child(even) th,
+:root[data-theme="dark"] .spec-table tr:nth-child(even) td {
+  background: var(--surface);
+  color: var(--text);
+}
+
 :root[data-theme="dark"] .spec-table td,
 :root[data-theme="dark"] .spec-table th,
+:root[data-theme="dark"] .search-suggest a,
 :root[data-theme="dark"] .bank-details-list li {
   border-color: var(--border);
+}
+
+:root[data-theme="dark"] .search-suggest a:hover {
+  background: var(--surface-alt);
 }
 
 :root[data-theme="dark"] .form-control,
