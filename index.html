@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto: https://wa.me;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self' mailto: https://wa.me;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Jayshri Enterprises (JCE), Mumbai - Rope Suspended Platform Rental Service</title>
   <meta name="description" content="Jayshri Enterprises (JCE) — GSTIN 27CDTPD1536Q1ZX. ZLP 800 &amp; ZLP 630 Rope Suspended Platforms, 90° Corner &amp; Double-Deck Cradles, LTD 80 Hoists &amp; Roof Rigging on rent in Mumbai, Navi Mumbai, Thane &amp; Maharashtra." />
@@ -56,7 +56,7 @@
   <div class="top-utility-bar">
     <div class="container top-utility-inner">
       <div class="utility-left">
-        <span class="gst-pill">GSTIN: 27CDTPD1536Q1ZX</span>
+        <span class="gst-pill"><span class="gst-tick gst-tick-light" aria-hidden="true">&#10004;</span> GSTIN: 27CDTPD1536Q1ZX</span>
         <span>Mumbai &bull; Navi Mumbai &bull; Thane &bull; Pune &amp; Pan-Maharashtra</span>
       </div>
       <div class="utility-right">
@@ -88,7 +88,7 @@
             </span>
           </div>
           <div class="trust-badges">
-            <span class="trust-badge trust-badge-gst">&#10003; GSTIN: 27CDTPD1536Q1ZX</span>
+            <span class="trust-badge trust-badge-gst"><span class="gst-tick" aria-hidden="true">&#10004;</span> GSTIN: 27CDTPD1536Q1ZX</span>
             <span class="trust-badge">&#10003; PDI Safety Inspected Fleet</span>
             <span class="trust-badge">&#10003; On-Site Rigging &amp; Load Testing</span>
           </div>
@@ -547,6 +547,64 @@
       </div>
     </section>
 
+    <!-- Indicative Monthly Rental Pricing Guide -->
+    <section class="section-block" id="rental-pricing">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">Indicative Monthly Rental Pricing Guide</h2>
+              <p class="section-intro">
+                Transparent standard monthly rates for Mumbai, Navi Mumbai, Thane &amp; Pan-Maharashtra projects (typical starting rent around Rs. 25,000 / month depending on rope height, deck length &amp; tenure).
+              </p>
+            </div>
+            <a href="privacy-terms.html#rental-terms" class="btn btn-outline">View Rental Terms</a>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div>
+                <h3>ZLP 630 Compact / Shaft Cradle</h3>
+                <div class="pricing-amount">~ Rs. 22,000 – 25,000 <span>/ month</span></div>
+                <ul class="pricing-points">
+                  <li>1.0 m – 2.5 m narrow/duct platform span</li>
+                  <li>630 Kg rated load with LTD 63 / LTD 80 hoists</li>
+                  <li>Ideal for lift shafts, vents &amp; narrow recesses</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-quote="ZLP 630 Compact Cradle (~Rs. 25k/mo)">Request Quote</button>
+            </article>
+            <article class="pricing-card pricing-card-featured">
+              <div>
+                <h3>ZLP 800 Standard Suspended Platform</h3>
+                <div class="pricing-amount">~ Rs. 25,000+ <span>/ month</span></div>
+                <ul class="pricing-points">
+                  <li>Full 7.5 m galvanized modular platform (3 x 2.5 m)</li>
+                  <li>800 Kg load &bull; Twin LTD 80 hoists &bull; LSA 30 safety locks</li>
+                  <li>Roof suspension jibs + 1000 Kg counterweights (40 x 25 Kg)</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-red" data-open-quote="ZLP 800 Suspended Platform (~Rs. 25k/mo)">Book ZLP 800 Quote</button>
+            </article>
+            <article class="pricing-card">
+              <div>
+                <h3>90&deg; Corner &amp; Double-Deck Cradle</h3>
+                <div class="pricing-amount">Custom Quote <span>/ month</span></div>
+                <ul class="pricing-points">
+                  <li>Continuous L-shaped corner or twin-tier deck</li>
+                  <li>Engineered for curtain-wall glazing &amp; tall towers</li>
+                  <li>Custom parapet clamps / cantilevered roof beams</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-quote="90-Degree Corner / Double-Deck Platform">Configure Project Quote</button>
+            </article>
+          </div>
+          <p class="pricing-note">
+            <strong>Note:</strong> Final monthly rate varies with building height (75 m – 200 m wire ropes), order quantity, and multi-month commitment. <strong>18% GST</strong> and to-and-fro transport / mobilization are billed extra as per site location.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Quick Enquiry & Reach Us -->
     <section class="footer-enquiry-band" id="quick-enquiry">
       <div class="container">
@@ -569,22 +627,40 @@
                     <div class="form-error" data-err="phone">Please enter a valid 10-digit Indian mobile number.</div>
                   </div>
                   <div>
-                    <input type="text" class="form-control" name="item" maxlength="100" placeholder="Equipment / Service" value="ZLP 800 Rope Suspended Platform On Rent" />
+                    <input type="email" class="form-control" name="email" maxlength="120" placeholder="Email address (optional)" />
+                    <div class="form-error" data-err="email">Please enter a valid email address.</div>
                   </div>
                   <div>
-                    <input type="text" class="form-control" name="location" maxlength="100" placeholder="Project Site Location (e.g., Powai, Mumbai)" />
+                    <input type="text" class="form-control" name="item" maxlength="120" placeholder="Equipment / Service" value="ZLP 800 Rope Suspended Platform On Rent" />
+                  </div>
+                  <div class="form-full">
+                    <input type="text" class="form-control" name="location" maxlength="120" placeholder="Project Site Location (e.g., Panvel, Thane, Powai Mumbai)" />
+                  </div>
+                  <div class="form-full">
+                    <label class="consent-check consent-check-dark">
+                      <input type="checkbox" name="consent" required />
+                      <span>I consent to Jayshri Enterprises storing my contact &amp; site details securely to process this rental quote under the <a href="privacy-terms.html">Privacy Policy &amp; Rental Terms</a> (India DPDP Act). *</span>
+                    </label>
+                    <div class="form-error" data-err="consent">Please accept the Privacy Policy &amp; Rental Terms to submit.</div>
+                  </div>
+                  <div class="form-full">
+                    <div class="turnstile-wrap">
+                      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGaLaxFvNuh1kdFS" data-theme="light"></div>
+                    </div>
+                    <div class="form-error" data-err="turnstile">Please complete the Cloudflare human verification check.</div>
                   </div>
                 </div>
+                <div class="form-error" data-err="server"></div>
                 <div class="form-submit-row">
-                  <button type="submit" class="btn btn-amber">Prepare Instant Quote Request</button>
+                  <button type="submit" class="btn btn-amber" data-submit-btn>Submit Secure Quote Request</button>
                 </div>
               </div>
 
-              <div class="enquiry-result-box" data-result-box>
-                <h3 class="enquiry-result-title">Enquiry Ready to Send</h3>
+              <div class="enquiry-result-box" data-result-box aria-live="polite">
+                <h3 class="enquiry-result-title">Enquiry Saved &amp; Ready</h3>
                 <p data-summary></p>
                 <div class="enquiry-dispatch-links">
-                  <a href="https://wa.me/918591556778" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-send-wa>Send via WhatsApp</a>
+                  <a href="https://wa.me/918591556778" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-send-wa>Open in WhatsApp</a>
                   <a href="mailto:info@jayshrienterprises.in" class="btn btn-primary" data-send-mail>Send via Email</a>
                   <button type="button" class="btn btn-outline" data-copy-enquiry>Copy Enquiry Text</button>
                   <button type="button" class="btn btn-outline" data-edit-enquiry>Edit Details</button>
@@ -606,14 +682,15 @@
                 Panvel, Navi Mumbai &ndash; 410206<br />
                 Maharashtra, India
               </p>
-              <p>GSTIN: <strong>27CDTPD1536Q1ZX</strong></p>
+              <p><span class="gst-tick gst-tick-light" aria-hidden="true">&#10004;</span> GSTIN: <strong>27CDTPD1536Q1ZX</strong></p>
               <p>Service Coverage: Mumbai, Navi Mumbai, Thane, Pune &amp; Pan-Maharashtra</p>
             </div>
             <div class="reach-card-right">
-              <h3>Call or Email Us</h3>
+              <h3>Call, Email or Advance Booking</h3>
               <p>Phone / WhatsApp: <a href="tel:+918591556778">+91 8591556778</a></p>
               <p>Email: <a href="mailto:info@jayshrienterprises.in">info@jayshrienterprises.in</a></p>
-              <p>Website: <a href="https://jayshrienterprises.in/">jayshrienterprises.in</a></p>
+              <p>Bank: <strong>JAYSHRI ENTERPRISES</strong> &bull; Saraswat Co-operative Bank Ltd. &bull; A/C <strong>610000000070032</strong> &bull; IFSC <strong>SRCB0000198</strong></p>
+              <p><a href="enquiry.html#booking-payment">Open UPI QR Scanner &amp; Payment Details &rarr;</a></p>
             </div>
           </div>
         </div>
@@ -629,6 +706,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="profile.html">Company Profile</a></li>
           <li><a href="profile.html#safety-standards">Safety &amp; PDI Standards</a></li>
+          <li><a href="privacy-terms.html">Privacy Policy &amp; Rental Terms</a></li>
           <li><a href="enquiry.html">Contact Us</a></li>
         </ul>
       </div>
@@ -645,7 +723,7 @@
       <div class="footer-col">
         <h4>Direct Contact &amp; Compliance</h4>
         <ul class="footer-links">
-          <li>GSTIN: 27CDTPD1536Q1ZX</li>
+          <li><span class="gst-tick" aria-hidden="true">&#10004;</span> GSTIN: 27CDTPD1536Q1ZX</li>
           <li>
             Flat 705, Panchdhara Society,<br />
             Plot No. 27, Sector 5A, Karanjade,<br />
@@ -660,7 +738,7 @@
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <span>&copy; Jayshri Enterprises (JCE). All Rights Reserved.</span>
-        <span>GSTIN: 27CDTPD1536Q1ZX &bull; Panvel, Navi Mumbai &ndash; 410206, Maharashtra</span>
+        <span><span class="gst-tick gst-tick-light" aria-hidden="true">&#10004;</span> GSTIN: 27CDTPD1536Q1ZX &bull; Panvel, Navi Mumbai &ndash; 410206, Maharashtra</span>
       </div>
     </div>
   </footer>
@@ -700,9 +778,21 @@
                 <textarea class="form-control" name="details" maxlength="600" placeholder="Rental duration, working height, or platform length needed *" required></textarea>
                 <div class="form-error" data-err="details">Please describe your rental requirement.</div>
               </div>
+              <div>
+                <label class="consent-check">
+                  <input type="checkbox" name="consent" required />
+                  <span>I agree to the <a href="privacy-terms.html">Privacy Policy &amp; Rental Terms</a> (DPDP Act). *</span>
+                </label>
+                <div class="form-error" data-err="consent">Please accept Privacy Policy &amp; Rental Terms.</div>
+              </div>
+              <div class="turnstile-wrap">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGaLaxFvNuh1kdFS" data-theme="light"></div>
+                <div class="form-error" data-err="turnstile">Please complete the Cloudflare verification check.</div>
+              </div>
             </div>
+            <div class="form-error" data-err="server"></div>
             <div class="form-submit-row">
-              <button type="submit" class="btn btn-red btn-block">Prepare Quote Request</button>
+              <button type="submit" class="btn btn-red btn-block" data-submit-btn>Submit Secure Quote Request</button>
             </div>
           </div>
           <div class="enquiry-result-box" data-result-box>
@@ -734,6 +824,7 @@
     </div>
   </div>
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

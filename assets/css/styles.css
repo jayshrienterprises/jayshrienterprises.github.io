@@ -250,9 +250,20 @@ img {
 }
 
 .trust-badge-gst {
-  color: #7f1d1d;
-  background: var(--brand-red-soft);
-  border-color: #fecaca;
+  color: #14532d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.gst-tick {
+  color: #16a34a;
+  font-weight: 900;
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.gst-tick-light {
+  color: #4ade80;
 }
 
 .header-actions {
@@ -1932,5 +1943,206 @@ textarea.form-control {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Pricing Guide Cards */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.pricing-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pricing-card-featured {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  border-top-color: var(--brand-red);
+  box-shadow: var(--shadow-sm);
+}
+
+.pricing-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  color: var(--primary-dark);
+}
+
+.pricing-amount {
+  font-family: "Roboto Condensed", Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--brand-red);
+  line-height: 1.2;
+}
+
+.pricing-amount span {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pricing-points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.pricing-note {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+/* Booking Advance QR & Bank Details */
+.payment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.payment-qr-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.payment-qr-img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 8px;
+  cursor: zoom-in;
+}
+
+.payment-qr-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.bank-details-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.bank-details-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.bank-details-list li:last-child {
+  border-bottom: none;
+}
+
+.bank-details-list span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.bank-details-list strong {
+  color: var(--primary-deep);
+}
+
+/* DPDP Consent & Turnstile */
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.consent-check input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--brand-red);
+}
+
+.consent-check a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.consent-check-dark {
+  color: #cbd5e1;
+}
+
+.consent-check-dark a {
+  color: #93c5fd;
+}
+
+.turnstile-wrap {
+  margin-top: 2px;
+  min-height: 66px;
+}
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.legal-block {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.legal-block h2 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--primary-dark);
+}
+
+.legal-block ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .pricing-grid,
+  .payment-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -2,6 +2,15 @@
 assets/morecontext/
 assets/images/generated/
 
+# Cloudflare CLI, secrets & local build artifacts
+.dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+node_modules/
+worker-configuration.d.ts
+
 # OS & editor junk
 .DS_Store
 Thumbs.db

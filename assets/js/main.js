@@ -353,6 +353,11 @@
     form.querySelectorAll(".form-error").forEach(function (err) {
       err.classList.remove("visible");
     });
+    if (window.turnstile && typeof window.turnstile.reset === "function") {
+      try {
+        window.turnstile.reset();
+      } catch (e) {}
+    }
   }
 
   window.openQuoteModal = function (itemName, detailsPrefill) {
@@ -441,15 +446,17 @@
     }
 
     form.querySelectorAll("input, textarea, select").forEach(function (ctrl) {
-      ctrl.addEventListener("input", function () {
+      var clearErr = function () {
         var name = ctrl.getAttribute("name");
         if (!name) return;
         var err = form.querySelector("[data-err='" + name + "']");
         if (err) err.classList.remove("visible");
-      });
+      };
+      ctrl.addEventListener("input", clearErr);
+      ctrl.addEventListener("change", clearErr);
     });
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       var nameEl = form.querySelector("[name='name']");
@@ -458,13 +465,21 @@
       var itemEl = form.querySelector("[name='item']");
       var locationEl = form.querySelector("[name='location']");
       var detailsEl = form.querySelector("[name='details']");
+      var consentEl = form.querySelector("[name='consent']");
+      var turnstileEl = form.querySelector("[name='cf-turnstile-response']");
+      var submitBtn = form.querySelector("[data-submit-btn]");
 
       var valid = true;
-      function setErr(errName, show) {
+      function setErr(errName, show, msg) {
         var err = form.querySelector("[data-err='" + errName + "']");
-        if (err) err.classList.toggle("visible", show);
+        if (err) {
+          if (msg) err.textContent = msg;
+          err.classList.toggle("visible", show);
+        }
         if (show) valid = false;
       }
+
+      setErr("server", false, "");
 
       var nameVal = nameEl ? nameEl.value.trim() : "";
       var phoneDigits = normalizeIndianPhone(phoneEl ? phoneEl.value : "");
@@ -472,6 +487,8 @@
       var itemVal = itemEl ? itemEl.value.trim() : "Rope Suspended Platform Rental";
       var locVal = locationEl ? locationEl.value.trim() : "";
       var detailsVal = detailsEl ? detailsEl.value.trim() : "";
+      var consentVal = consentEl ? consentEl.checked : true;
+      var turnstileToken = turnstileEl ? turnstileEl.value.trim() : "";
 
       var isValidPhone = /^[6-9]\d{9}$/.test(phoneDigits);
       var isValidEmail =
@@ -481,11 +498,72 @@
       setErr("phone", !isValidPhone);
       setErr("email", !isValidEmail);
       setErr("details", detailsVal.length < 5);
+      setErr("consent", !consentVal);
+      setErr("turnstile", !turnstileToken);
 
       if (!valid) return;
 
+      var originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Securely...";
+      }
+
+      var referenceId = "";
+      try {
+        var resp = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: nameVal,
+            phone: phoneDigits,
+            email: emailVal,
+            item: itemVal,
+            location: locVal,
+            details: detailsVal,
+            consent: consentVal,
+            turnstileToken: turnstileToken,
+            sourcePage: window.location.pathname || "/",
+          }),
+        });
+        var data = await resp.json().catch(function () {
+          return {};
+        });
+        if (!resp.ok || !data.ok) {
+          if (data.field) {
+            setErr(data.field, true, data.error);
+          } else {
+            setErr(
+              "server",
+              true,
+              data.error || "Unable to verify and save enquiry. Please retry or use WhatsApp."
+            );
+          }
+          if (window.turnstile && typeof window.turnstile.reset === "function") {
+            window.turnstile.reset();
+          }
+          return;
+        }
+        referenceId = data.referenceId || "";
+      } catch (err) {
+        setErr(
+          "server",
+          true,
+          "Network error while reaching secure server. Please call +91 " +
+            BUSINESS_PHONE +
+            " or retry."
+        );
+        return;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+
       var messageLines = [
         "Rental Enquiry — Jayshri Enterprises (JCE)",
+        referenceId ? "Reference ID: JCE-" + referenceId : "",
         "GSTIN: 27CDTPD1536Q1ZX",
         "------------------------------------------",
         "Equipment / Service: " + itemVal,
@@ -497,7 +575,14 @@
       ].filter(Boolean);
 
       var bodyText = messageLines.join("\n");
-      var subject = "Rental Quote Request: " + itemVal + " (" + nameVal + ")";
+      var subject =
+        "Rental Quote Request" +
+        (referenceId ? " [JCE-" + referenceId + "]" : "") +
+        ": " +
+        itemVal +
+        " (" +
+        nameVal +
+        ")";
       var mailtoHref =
         "mailto:" +
         BUSINESS_EMAIL +
@@ -543,13 +628,14 @@
 
         if (summaryEl) {
           summaryEl.textContent =
+            (referenceId ? "Reference JCE-" + referenceId + " saved securely! " : "Enquiry saved securely! ") +
             "Prepared quote request for " +
             itemVal +
             " (" +
             nameVal +
             ", +91 " +
             phoneDigits +
-            "). Choose WhatsApp, Email, or Copy Details below to send it directly to Jayshri Enterprises.";
+            "). Click Open in WhatsApp or Send Email below for instant dispatch desk response.";
         }
         resultBox.classList.add("visible");
       }
