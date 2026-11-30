@@ -2,7 +2,7 @@
 
 Static multi-page website for **Jayshri Enterprises** (`jayshrienterprises.in`), Mumbai, Maharashtra, India.
 
-- **Email:** `jayshrienterprises2014@gmail.com`
+- **Email:** `info@jayshrienterprises.in`
 - **Phone / WhatsApp:** `+91 8591556778`
 - **Custom Domain:** `jayshrienterprises.in` (configured in `CNAME`)
 - **GitHub Organization:** `https://github.com/jayshrienterprises`

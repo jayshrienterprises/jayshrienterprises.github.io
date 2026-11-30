@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var BUSINESS_EMAIL = "jayshrienterprises2014@gmail.com";
+  var BUSINESS_EMAIL = "info@jayshrienterprises.in";
   var BUSINESS_PHONE = "8591556778";
   var BUSINESS_WA = "918591556778";
 
