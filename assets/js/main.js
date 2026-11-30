@@ -491,6 +491,11 @@
         var err = form.querySelector("[data-err='" + name + "']");
         if (err) err.classList.remove("visible");
       };
+      if (ctrl.getAttribute("name") === "phone") {
+        ctrl.addEventListener("input", function () {
+          ctrl.value = (ctrl.value || "").replace(/\D/g, "").slice(0, 10);
+        });
+      }
       ctrl.addEventListener("input", clearErr);
       ctrl.addEventListener("change", clearErr);
     });
@@ -601,27 +606,21 @@
       }
 
       var messageLines = [
-        "Rental Enquiry — Jayshri Enterprises (JCE)",
-        referenceId ? "Reference ID: JCE-" + referenceId : "",
-        "GSTIN: 27CDTPD1536Q1ZX",
-        "------------------------------------------",
-        "Equipment / Service: " + itemVal,
-        "Customer Name: " + nameVal,
+        referenceId ? "Ref: JCE-" + referenceId : "Rental Enquiry",
+        "Equipment: " + itemVal,
+        "Name: " + nameVal,
         "Mobile: +91 " + phoneDigits,
         emailVal ? "Email: " + emailVal : "",
-        locVal ? "Site Location: " + locVal : "",
-        "Requirement Details: " + detailsVal,
+        locVal ? "Site: " + locVal : "",
+        "Details: " + detailsVal,
       ].filter(Boolean);
 
       var bodyText = messageLines.join("\n");
       var subject =
-        "Rental Quote Request" +
+        "Enquiry" +
         (referenceId ? " [JCE-" + referenceId + "]" : "") +
-        ": " +
-        itemVal +
-        " (" +
-        nameVal +
-        ")";
+        " — " +
+        itemVal;
       var mailtoHref =
         "mailto:" +
         BUSINESS_EMAIL +
@@ -667,14 +666,8 @@
 
         if (summaryEl) {
           summaryEl.textContent =
-            (referenceId ? "Reference JCE-" + referenceId + " saved securely! " : "Enquiry saved securely! ") +
-            "Prepared quote request for " +
-            itemVal +
-            " (" +
-            nameVal +
-            ", +91 " +
-            phoneDigits +
-            "). Click Open in WhatsApp or Send Email below for instant dispatch desk response.";
+            (referenceId ? "Ref: JCE-" + referenceId + " — " : "") +
+            "Saved. Tap WhatsApp or Email below for a fast reply.";
         }
         resultBox.classList.add("visible");
       }

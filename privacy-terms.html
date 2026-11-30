@@ -243,7 +243,7 @@
               </div>
               <div>
                 <label class="form-label" for="modal-phone">Mobile Number (India) *</label>
-                <input type="tel" class="form-control" id="modal-phone" name="phone" maxlength="14" placeholder="10-digit Mobile" required />
+                <input type="tel" class="form-control" id="modal-phone" name="phone" maxlength="10" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit Mobile" required />
                 <div class="form-error" data-err="phone">Enter valid 10-digit Indian mobile.</div>
               </div>
               <div>
@@ -278,16 +278,16 @@
               <a href="tel:+918591556778" class="btn btn-outline">Call +91 8591556778</a>
             </div>
           </div>
-          <div class="enquiry-result" data-result-box aria-live="polite">
-            <h4 class="result-title">Enquiry Saved &amp; Ready</h4>
+          <div class="enquiry-result-box" data-result-box aria-live="polite">
+            <h4 class="enquiry-result-title">Enquiry Ready</h4>
             <p data-summary></p>
-            <div class="result-actions">
+            <div class="enquiry-dispatch-links">
               <a href="https://wa.me/918591556778" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-send-wa>Open in WhatsApp</a>
               <a href="mailto:info@jayshrienterprises.in" class="btn btn-primary" data-send-mail>Send Email</a>
               <button type="button" class="btn btn-outline" data-copy-enquiry>Copy Text</button>
               <button type="button" class="btn btn-outline" data-edit-enquiry>Edit</button>
             </div>
-            <div class="copy-feedback" data-copy-feedback></div>
+            <div class="copy-feedback" data-copy-feedback aria-live="polite"></div>
           </div>
         </form>
       </div>
