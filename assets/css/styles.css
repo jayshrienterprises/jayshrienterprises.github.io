@@ -1607,7 +1607,8 @@ textarea.form-control {
 }
 
 .footer-main {
-  padding: 28px 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
   gap: 24px;
