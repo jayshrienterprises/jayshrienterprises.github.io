@@ -35,6 +35,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -44,6 +46,8 @@ body {
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1,
@@ -85,7 +89,9 @@ img {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 20px;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
 }
 
 .skip-link {
@@ -451,12 +457,34 @@ img {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .theme-toggle:hover {
   background: rgba(255, 255, 255, 0.24);
   border-color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1140px) and (min-width: 769px) {
+  .nav-strip-inner {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .nav-link {
+    padding: 10px 10px;
+    font-size: 0.86rem;
+  }
+
+  .nav-search input {
+    width: 175px;
+  }
 }
 
 @media (min-width: 769px) {
@@ -619,6 +647,7 @@ img {
   position: absolute;
   top: 12px;
   left: 12px;
+  max-width: calc(100% - 24px);
   background: rgba(9, 30, 51, 0.88);
   color: #ffffff;
   font-size: 0.76rem;
@@ -633,6 +662,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   padding-top: 14px;
 }
@@ -1651,6 +1681,8 @@ textarea.form-control {
 .footer-main {
   padding-top: 28px;
   padding-bottom: 28px;
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
   gap: 24px;
@@ -1854,9 +1886,76 @@ textarea.form-control {
   }
 }
 
+.hero-slider-col,
+.hero-info-col,
+.hero-cards-strip,
+.hero-about-box,
+.hero-slide-caption > div,
+.fact-mini,
+.mini-card,
+.catalog-card,
+.selector-grid > *,
+.schematic-grid > *,
+.component-item,
+.feature-tile,
+.process-step,
+.pricing-card,
+.pricing-card-featured,
+.payment-grid > *,
+.product-detail-grid > *,
+.contact-detail-grid > *,
+.profile-two-col > *,
+.reach-card-left,
+.reach-card-right,
+.footer-col,
+.enquiry-panel {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 768px) {
   body {
     padding-bottom: 62px;
+  }
+
+  .brand-title {
+    font-size: 1.38rem;
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+  }
+
+  .section-card,
+  .product-detail-card {
+    padding: 20px 16px;
+  }
+
+  .enquiry-form-body {
+    padding: 18px 16px;
+  }
+
+  .reach-card-left,
+  .reach-card-right {
+    padding: 20px 16px;
+  }
+
+  .footer-main {
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 7px 9px;
+    font-size: 0.84rem;
+    word-break: break-word;
+  }
+
+  .search-suggest {
+    left: 0;
+    right: 0;
+    width: 100%;
   }
 
   .mobile-sticky-bar {
@@ -1968,11 +2067,23 @@ textarea.form-control {
   }
 
   .hero-arrow-prev {
-    left: 14px;
+    left: 10px;
   }
 
   .hero-arrow-next {
-    right: 14px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .turnstile-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .turnstile-wrap .cf-turnstile {
+    transform: scale(0.88);
+    transform-origin: left center;
   }
 }
 
@@ -2192,6 +2303,7 @@ textarea.form-control {
 
 /* Dark Mode Theme */
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1220;
   --surface: #111b2e;
   --surface-alt: #16233b;
