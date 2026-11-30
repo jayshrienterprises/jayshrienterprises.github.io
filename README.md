@@ -1,7 +1,8 @@
 # Jayshri Enterprises — Rope Suspended Platform Rental Website
 
-Static multi-page website for **Jayshri Enterprises** (`jayshrienterprises.in`), Mumbai, Maharashtra, India.
+Static multi-page website for **Jayshri Enterprises** (`jayshrienterprises.in`), Panvel, Navi Mumbai – 410206, Maharashtra, India.
 
+- **Address:** Flat 705, Panchdhara Society, Plot No. 27, Sector 5A, Karanjade, Panvel, Navi Mumbai – 410206, Maharashtra, India
 - **Email:** `info@jayshrienterprises.in`
 - **Phone / WhatsApp:** `+91 8591556778`
 - **Custom Domain:** `jayshrienterprises.in` (configured in `CNAME`)
