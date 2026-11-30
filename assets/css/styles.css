@@ -2209,6 +2209,10 @@ textarea.form-control {
 }
 
 :root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .hero-grid,
+:root[data-theme="dark"] .hero-slider-col,
+:root[data-theme="dark"] .hero-slide-caption,
+:root[data-theme="dark"] .breadcrumb,
 :root[data-theme="dark"] .section-card,
 :root[data-theme="dark"] .mini-card,
 :root[data-theme="dark"] .product-card,
@@ -2218,6 +2222,7 @@ textarea.form-control {
 :root[data-theme="dark"] .pricing-card-featured,
 :root[data-theme="dark"] .legal-block,
 :root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .enquiry-result-box,
 :root[data-theme="dark"] .mobile-sticky-bar,
 :root[data-theme="dark"] .search-suggest,
 :root[data-theme="dark"] .nav-dropdown {
@@ -2228,6 +2233,11 @@ textarea.form-control {
 
 :root[data-theme="dark"] .brand-title,
 :root[data-theme="dark"] .section-heading,
+:root[data-theme="dark"] .hero-slide-caption h2,
+:root[data-theme="dark"] .mini-card h3,
+:root[data-theme="dark"] .product-card h3,
+:root[data-theme="dark"] .feature-box h3,
+:root[data-theme="dark"] .process-step h3,
 :root[data-theme="dark"] .pricing-card h3,
 :root[data-theme="dark"] .legal-block h2,
 :root[data-theme="dark"] .spec-table th,
@@ -2237,11 +2247,18 @@ textarea.form-control {
 
 :root[data-theme="dark"] .brand-meta,
 :root[data-theme="dark"] .meta-pill a,
+:root[data-theme="dark"] .hero-slide-caption p,
+:root[data-theme="dark"] .mini-card p,
+:root[data-theme="dark"] .product-card p,
 :root[data-theme="dark"] .pricing-points,
 :root[data-theme="dark"] .pricing-note,
 :root[data-theme="dark"] .section-intro,
 :root[data-theme="dark"] .consent-check {
   color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .breadcrumb a {
+  color: #93c5fd;
 }
 
 :root[data-theme="dark"] .trust-badge {
@@ -2282,6 +2299,7 @@ textarea.form-control {
 }
 
 :root[data-theme="dark"] .btn-outline {
+  background: transparent;
   color: #e2e8f0;
   border-color: #475569;
 }
