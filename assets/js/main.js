@@ -7,9 +7,9 @@
 
   var CATALOG_INDEX = [
     {
-      title: "Full 47-Model Equipment Sales & Rate Catalog (Rs 5,000 Lower)",
-      category: "Catalog Directory • Sale & Hire Rates",
-      url: "equipment-sales.html",
+      title: "Our Products & Equipment Catalog (All 47 Models)",
+      category: "Products Directory • Full Fleet",
+      url: "products.html",
     },
     {
       title: "ZLP 800 Rope Suspended Platform On Rent (7.5 m)",
@@ -58,238 +58,238 @@
     },
     {
       title: "ZLP 800-7.5 M / 10 M Rope Suspended Platform — Rs 2,45,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#zlp800-75m-platform",
+      category: "Suspended Platform",
+      url: "products.html#zlp800-75m-platform",
     },
     {
       title: "Lift Duct Suspended Platform (4 m Shaft) — Rs 2,50,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#lift-duct-suspended-platform",
+      category: "Suspended Platform",
+      url: "products.html#lift-duct-suspended-platform",
     },
     {
       title: "Galvanized Suspended Cradle Platform / Gondola — Rs 2,35,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#galvanized-suspended-cradle",
+      category: "Suspended Platform",
+      url: "products.html#galvanized-suspended-cradle",
     },
     {
       title: "Suspended Hanging Platform (HD 400 Kg) — Rs 3,96,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#suspended-hanging-platform-hd",
+      category: "Suspended Platform",
+      url: "products.html#suspended-hanging-platform-hd",
     },
     {
       title: "Special Right Angle Suspended Platform 90° — Rs 2,15,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#right-angle-90-platform",
+      category: "Suspended Platform",
+      url: "products.html#right-angle-90-platform",
     },
     {
       title: "Gondola Systems ZLP 800 Modular — Rs 2,35,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#gondola-systems-zlp800",
+      category: "Suspended Platform",
+      url: "products.html#gondola-systems-zlp800",
     },
     {
       title: "Temporary Suspending Scaffold System — Rs 2,41,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#temporary-suspending-scaffold",
+      category: "Suspended Platform",
+      url: "products.html#temporary-suspending-scaffold",
     },
     {
       title: "JCE Heavy-Duty Suspended Platform (4-Deck) — Rs 2,16,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#jce-heavy-duty-suspended-platform",
+      category: "Suspended Platform",
+      url: "products.html#jce-heavy-duty-suspended-platform",
     },
     {
       title: "Wire Rope Suspended Platform LTD80 MS — Rs 2,37,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#wire-rope-suspended-ms",
+      category: "Suspended Platform",
+      url: "products.html#wire-rope-suspended-ms",
     },
     {
       title: "Construction Platform W-Type Single Mast — Rs 2,20,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#construction-platform-wtype",
+      category: "Suspended Platform",
+      url: "products.html#construction-platform-wtype",
     },
     {
       title: "Rental Rope Suspended Platform — Rs 20,200 / Month",
-      category: "Suspended Platform • Rental Plan",
-      url: "equipment-sales.html#rental-rope-suspended-platform",
+      category: "Suspended Platform",
+      url: "products.html#rental-rope-suspended-platform",
     },
     {
       title: "Temporary Rope Suspended Platform 7.5 m — Rs 2,17,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#temporary-rope-suspended-platform",
+      category: "Suspended Platform",
+      url: "products.html#temporary-rope-suspended-platform",
     },
     {
       title: "Suspended Hanging Platform (500 Kg) — Rs 2,20,500 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#suspended-hanging-platform-500",
+      category: "Suspended Platform",
+      url: "products.html#suspended-hanging-platform-500",
     },
     {
       title: "Hot-Dip Galvanized Rope Suspended Platform — Rs 2,40,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#hot-dip-galvanized-platform",
+      category: "Suspended Platform",
+      url: "products.html#hot-dip-galvanized-platform",
     },
     {
       title: "Rope Suspended Platform Hanging Cradle Kit — Rs 2,20,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#rope-suspended-cradle-kit",
+      category: "Suspended Platform",
+      url: "products.html#rope-suspended-cradle-kit",
     },
     {
       title: "Temporary Suspended Platform (Compact Unit) — Rs 20,500 / Unit",
-      category: "Suspended Platform • Hire Unit",
-      url: "equipment-sales.html#temporary-suspended-unit",
+      category: "Suspended Platform",
+      url: "products.html#temporary-suspended-unit",
     },
     {
       title: "ZLP 800 Rope Suspended Platform (30 kN MS Unit) — Rs 19,500 / Piece",
-      category: "Suspended Platform • Hire Unit",
-      url: "equipment-sales.html#zlp800-30kn-unit",
+      category: "Suspended Platform",
+      url: "products.html#zlp800-30kn-unit",
     },
     {
       title: "Rope Suspended Platform Galvanized 9.3 m/min — Rs 2,18,400 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#rope-suspended-93-galv",
+      category: "Suspended Platform",
+      url: "products.html#rope-suspended-93-galv",
     },
     {
       title: "Galvanized Rope Suspended Platform (1.8 m Overhang) — Rs 2,20,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#galvanized-18m-overhang",
+      category: "Suspended Platform",
+      url: "products.html#galvanized-18m-overhang",
     },
     {
       title: "Suspended Platform Standard ZLP 800 7.5 m — Rs 2,45,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#suspended-platform-std",
+      category: "Suspended Platform",
+      url: "products.html#suspended-platform-std",
     },
     {
       title: "Personnel Man Suspended Working Platform — Rs 18,800 / Piece",
-      category: "Suspended Platform • Hire Unit",
-      url: "equipment-sales.html#personnel-man-working-platform",
+      category: "Suspended Platform",
+      url: "products.html#personnel-man-working-platform",
     },
     {
       title: "Rope Suspended Work Platform (800 Kg) — Rs 17,500 / Piece",
-      category: "Suspended Platform • Hire Unit",
-      url: "equipment-sales.html#rope-suspended-work-utility",
+      category: "Suspended Platform",
+      url: "products.html#rope-suspended-work-utility",
     },
     {
       title: "Lift Shaft / Duct Rope Suspended Platform (250 Kg 4 m) — Rs 2,25,000 / Piece",
-      category: "Suspended Platform • Outright Sale",
-      url: "equipment-sales.html#lift-shaft-duct-250kg",
+      category: "Suspended Platform",
+      url: "products.html#lift-shaft-duct-250kg",
     },
     {
       title: "Rope Suspended Platform On Rent — Rs 21,500 / Month",
-      category: "Rental Service • ZLP 800",
-      url: "equipment-sales.html#rental-zlp800-monthly",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#rental-zlp800-monthly",
     },
     {
       title: "Suspended Rope Platform On Rent (3-Month Rate) — Rs 20,500 / Piece",
-      category: "Rental Service • ZLP 800",
-      url: "equipment-sales.html#suspended-rope-on-rent",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#suspended-rope-on-rent",
     },
     {
       title: "Double Deck Suspended Platform — Rs 2,85,000 / Piece",
-      category: "Rental Service & Sale • Twin Tier",
-      url: "equipment-sales.html#double-deck-suspended-platform",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#double-deck-suspended-platform",
     },
     {
       title: "Temporary Suspended Platform For Rental — Rs 19,000 / Piece",
-      category: "Rental Service • Full Safety Suite",
-      url: "equipment-sales.html#temporary-platform-rental",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#temporary-platform-rental",
     },
     {
       title: "Suspended Rope Platform Rental (2x2.0 kW) — Rs 21,000 / Day",
-      category: "Rental Service • With Installation",
-      url: "equipment-sales.html#suspended-rope-day-rental",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#suspended-rope-day-rental",
     },
     {
       title: "Suspended Platform Rental (ZLP 800 Pack) — Rs 23,000 / Piece",
-      category: "Rental Service • Safety Audited",
-      url: "equipment-sales.html#suspended-platform-rental-pack",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#suspended-platform-rental-pack",
     },
     {
       title: "Suspended Platform Rental Service (Turnkey) — Rs 20,000 / Month",
-      category: "Rental Service • On-Site Erection",
-      url: "equipment-sales.html#suspended-platform-service-monthly",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#suspended-platform-service-monthly",
     },
     {
       title: "Wire Rope Suspended Platform Rental Services — Rs 17,300 / Day",
-      category: "Rental Service • 2 x 2.0 kW",
-      url: "equipment-sales.html#wire-rope-rental-service",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#wire-rope-rental-service",
     },
     {
       title: "Rope Suspended Platform Rental Service (Pan-India) — Rs 18,000 / Month",
-      category: "Rental Service • 2 x 1.5 kW",
-      url: "equipment-sales.html#rope-suspended-pan-india",
+      category: "Suspended Platform Rental Service",
+      url: "products.html#rope-suspended-pan-india",
     },
     {
       title: "Cradle Machine 75 Mtr (150 m Max Height) — Rs 21,500 / Piece",
-      category: "Cradle Machine • LTD8 Hoist",
-      url: "equipment-sales.html#cradle-machine-75mtr",
+      category: "Cradle Machine",
+      url: "products.html#cradle-machine-75mtr",
     },
     {
       title: "Automatic Cradle Machine (800 Kg) — Rs 17,500 / Piece",
-      category: "Cradle Machine • Hire Unit",
-      url: "equipment-sales.html#automatic-cradle-machine",
+      category: "Cradle Machine",
+      url: "products.html#automatic-cradle-machine",
     },
     {
       title: "Cradle Machine Rented (250 m High-Rise) — Rs 20,000 / Piece",
-      category: "Cradle Machine • High-Rise",
-      url: "equipment-sales.html#cradle-machine-rented",
+      category: "Cradle Machine",
+      url: "products.html#cradle-machine-rented",
     },
     {
       title: "Suspended Cradles Machine (800 Kg Steel) — Rs 19,500 / Piece",
-      category: "Cradle Machine • Hire Unit",
-      url: "equipment-sales.html#suspended-cradles-machine",
+      category: "Cradle Machine",
+      url: "products.html#suspended-cradles-machine",
     },
     {
       title: "JCE Rope Suspended Platform Machine On Rent — Rs 20,000 / Piece",
-      category: "Cradle Machine • Hot-Dip Galvanized",
-      url: "equipment-sales.html#jce-cradle-machine-rent",
+      category: "Cradle Machine",
+      url: "products.html#jce-cradle-machine-rent",
     },
     {
       title: "Galvanized ZLP 800 Rope Suspended Platform System — Rs 2,23,000 / Piece",
-      category: "Cradle System • Outright Sale",
-      url: "equipment-sales.html#galvanized-zlp800-system",
+      category: "Cradle System",
+      url: "products.html#galvanized-zlp800-system",
     },
     {
       title: "Rope Suspended Cradle Machine Assembly — Rs 2,25,000 / Piece",
-      category: "Cradle System • Outright Sale",
-      url: "equipment-sales.html#rope-suspended-cradle-assembly",
+      category: "Cradle System",
+      url: "products.html#rope-suspended-cradle-assembly",
     },
     {
       title: "Facade Access Platform (Parapet Clamp) — Rs 2,24,000 / Piece",
-      category: "Facade Access • Outright Sale",
-      url: "equipment-sales.html#facade-access-platform",
+      category: "Access Control System",
+      url: "products.html#facade-access-platform",
     },
     {
       title: "Facade Access Suspended System (250 Kg) — Rs 2,15,900 / Piece",
-      category: "Facade Access • Outright Sale",
-      url: "equipment-sales.html#facade-access-suspended-system",
+      category: "Access Control System",
+      url: "products.html#facade-access-suspended-system",
     },
     {
       title: "Facade Access System (Stainless Steel Deck) — Rs 2,16,000 / Piece",
-      category: "Facade Access • Outright Sale",
-      url: "equipment-sales.html#facade-access-system-ss",
+      category: "Access Control System",
+      url: "products.html#facade-access-system-ss",
     },
     {
       title: "Wire Rope Suspended Platforms (Construction) — Rs 2,13,000 / Piece",
-      category: "Construction Platform • Outright Sale",
-      url: "equipment-sales.html#wire-rope-construction-platform",
+      category: "Construction Platform",
+      url: "products.html#wire-rope-construction-platform",
     },
     {
       title: "Suspended Working Platform For Exterior Work — Rs 2,20,200 / Piece",
-      category: "Construction Platform • Outright Sale",
-      url: "equipment-sales.html#suspended-working-exterior",
+      category: "Construction Platform",
+      url: "products.html#suspended-working-exterior",
     },
     {
       title: "Working Platform (Stainless Steel Guard Rail) — Rs 2,17,000 / Piece",
-      category: "Work Platforms • Outright Sale",
-      url: "equipment-sales.html#working-platform-ss",
+      category: "Work Platforms",
+      url: "products.html#working-platform-ss",
     },
     {
       title: "Access Work Platform (900 mm Mobile Steel) — Rs 18,300 / Piece",
-      category: "Work Platforms • Outright Sale",
-      url: "equipment-sales.html#access-work-platform-900mm",
+      category: "Work Platforms",
+      url: "products.html#access-work-platform-900mm",
     },
     {
       title: "JCE Electric Builder Hoist / Construction Platform — Rs 2,25,000 / Piece",
-      category: "Construction Lift • Outright Sale",
-      url: "equipment-sales.html#jce-construction-builder-hoist",
+      category: "Construction Lift",
+      url: "products.html#jce-construction-builder-hoist",
     },
     {
       title: "Company Profile, PDI Inspection & GSTIN 27CDTPD1536Q1ZX",
@@ -917,11 +917,10 @@
     });
   });
 
-  // Full 47-Item Catalog Category, Offer Type & Text Filter
+  // Product Catalog Category & Keyword Filter
   var catalogRoot = document.querySelector("[data-catalog-filter-root]");
   if (catalogRoot) {
     var catButtons = catalogRoot.querySelectorAll("[data-cat-filter]");
-    var typeButtons = catalogRoot.querySelectorAll("[data-type-filter]");
     var filterInput = catalogRoot.querySelector("[data-catalog-search]");
     var resetBtns = catalogRoot.querySelectorAll("[data-catalog-reset]");
     var cards = catalogRoot.querySelectorAll(".sales-item-card");
@@ -929,11 +928,10 @@
     var emptyEl = catalogRoot.querySelector("[data-catalog-empty]");
 
     var activeCat = "all";
-    var activeType = "all";
 
-    function syncButtonGroup(buttons, activeVal, attr) {
-      buttons.forEach(function (btn) {
-        var match = btn.getAttribute(attr) === activeVal;
+    function syncCatButtons(activeVal) {
+      catButtons.forEach(function (btn) {
+        var match = btn.getAttribute("data-cat-filter") === activeVal;
         btn.classList.toggle("active", match);
         btn.setAttribute("aria-pressed", String(match));
       });
@@ -945,7 +943,6 @@
 
       cards.forEach(function (card) {
         var cCat = card.getAttribute("data-category") || "";
-        var cType = card.getAttribute("data-offer-type") || "";
         var cText = (
           card.getAttribute("data-search-text") ||
           card.textContent ||
@@ -953,9 +950,8 @@
         ).toLowerCase();
 
         var okCat = activeCat === "all" || cCat === activeCat;
-        var okType = activeType === "all" || cType === activeType;
         var okQuery = !q || cText.indexOf(q) !== -1;
-        var show = okCat && okType && okQuery;
+        var show = okCat && okQuery;
 
         card.classList.toggle("is-hidden", !show);
         if (show) visible += 1;
@@ -963,7 +959,7 @@
 
       if (countEl) {
         countEl.textContent =
-          "Showing " + visible + " of " + cards.length + " models";
+          "Showing " + visible + " of " + cards.length + " products";
       }
       if (emptyEl) {
         emptyEl.classList.toggle("is-hidden", visible !== 0);
@@ -973,15 +969,7 @@
     catButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeCat = btn.getAttribute("data-cat-filter") || "all";
-        syncButtonGroup(catButtons, activeCat, "data-cat-filter");
-        applyCatalogFilter();
-      });
-    });
-
-    typeButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeType = btn.getAttribute("data-type-filter") || "all";
-        syncButtonGroup(typeButtons, activeType, "data-type-filter");
+        syncCatButtons(activeCat);
         applyCatalogFilter();
       });
     });
@@ -993,10 +981,8 @@
     resetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeCat = "all";
-        activeType = "all";
         if (filterInput) filterInput.value = "";
-        syncButtonGroup(catButtons, activeCat, "data-cat-filter");
-        syncButtonGroup(typeButtons, activeType, "data-type-filter");
+        syncCatButtons(activeCat);
         applyCatalogFilter();
       });
     });
@@ -1004,20 +990,12 @@
     if (window.location.search) {
       var params = new URLSearchParams(window.location.search);
       var urlCat = params.get("cat");
-      var urlType = params.get("type");
       if (
         urlCat &&
         catalogRoot.querySelector('[data-cat-filter="' + urlCat + '"]')
       ) {
         activeCat = urlCat;
-        syncButtonGroup(catButtons, activeCat, "data-cat-filter");
-      }
-      if (
-        urlType &&
-        catalogRoot.querySelector('[data-type-filter="' + urlType + '"]')
-      ) {
-        activeType = urlType;
-        syncButtonGroup(typeButtons, activeType, "data-type-filter");
+        syncCatButtons(activeCat);
       }
     }
 
