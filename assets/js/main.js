@@ -108,7 +108,7 @@
     },
     {
       title: "Rental Rope Suspended Platform — Rs 20,200 / Month",
-      category: "Suspended Platform",
+      category: "Suspended Platform Rental Service",
       url: "products.html#rental-rope-suspended-platform",
     },
     {
@@ -132,13 +132,13 @@
       url: "products.html#rope-suspended-cradle-kit",
     },
     {
-      title: "Temporary Suspended Platform (Compact Unit) — Rs 20,500 / Unit",
-      category: "Suspended Platform",
+      title: "Temporary Suspended Platform (ZLP 800 Unit Package) — Rs 20,500 / Month",
+      category: "Suspended Platform Rental Service",
       url: "products.html#temporary-suspended-unit",
     },
     {
-      title: "ZLP 800 Rope Suspended Platform (30 kN MS Unit) — Rs 19,500 / Piece",
-      category: "Suspended Platform",
+      title: "ZLP 800 Rope Suspended Platform (30 kN MS Unit Rate) — Rs 19,500 / Month",
+      category: "Suspended Platform Rental Service",
       url: "products.html#zlp800-30kn-unit",
     },
     {
@@ -157,13 +157,13 @@
       url: "products.html#suspended-platform-std",
     },
     {
-      title: "Personnel Man Suspended Working Platform — Rs 18,800 / Piece",
-      category: "Suspended Platform",
+      title: "Personnel Man Suspended Working Platform — Rs 18,800 / Month",
+      category: "Suspended Platform Rental Service",
       url: "products.html#personnel-man-working-platform",
     },
     {
-      title: "Rope Suspended Work Platform (800 Kg) — Rs 17,500 / Piece",
-      category: "Suspended Platform",
+      title: "Rope Suspended Work Platform (800 Kg Utility Edition) — Rs 17,500 / Month",
+      category: "Suspended Platform Rental Service",
       url: "products.html#rope-suspended-work-utility",
     },
     {
@@ -172,22 +172,22 @@
       url: "products.html#lift-shaft-duct-250kg",
     },
     {
+      title: "Double Deck Suspended Platform (Twin-Tier Gondola) — Rs 2,85,000 / Piece",
+      category: "Suspended Platform",
+      url: "products.html#double-deck-suspended-platform",
+    },
+    {
       title: "Rope Suspended Platform On Rent — Rs 21,500 / Month",
       category: "Suspended Platform Rental Service",
       url: "products.html#rental-zlp800-monthly",
     },
     {
-      title: "Suspended Rope Platform On Rent (3-Month Rate) — Rs 20,500 / Piece",
+      title: "Suspended Rope Platform On Rent (150 m High-Rise) — Rs 20,500 / Month",
       category: "Suspended Platform Rental Service",
       url: "products.html#suspended-rope-on-rent",
     },
     {
-      title: "Double Deck Suspended Platform — Rs 2,85,000 / Piece",
-      category: "Suspended Platform Rental Service",
-      url: "products.html#double-deck-suspended-platform",
-    },
-    {
-      title: "Temporary Suspended Platform For Rental — Rs 19,000 / Piece",
+      title: "Temporary Suspended Platform For Rental — Rs 19,000 / Month",
       category: "Suspended Platform Rental Service",
       url: "products.html#temporary-platform-rental",
     },
@@ -197,7 +197,7 @@
       url: "products.html#suspended-rope-day-rental",
     },
     {
-      title: "Suspended Platform Rental (ZLP 800 Pack) — Rs 23,000 / Piece",
+      title: "Suspended Platform Rental (ZLP 800 Complete Safety) — Rs 23,000 / Month",
       category: "Suspended Platform Rental Service",
       url: "products.html#suspended-platform-rental-pack",
     },
