@@ -407,16 +407,127 @@
     } catch (err) {}
   });
 
-  // Mobile menu toggle with aria-expanded
+  // Navigation menus: mobile toggle (#site-nav) and click-persistent dropdowns (.nav-item)
+  var dropdownItems = Array.prototype.slice
+    .call(document.querySelectorAll(".nav-item"))
+    .filter(function (item) {
+      return !!item.querySelector(".nav-dropdown");
+    });
+
+  function getDropdownTrigger(item) {
+    var el = item.firstElementChild;
+    return el && (el.classList.contains("nav-link") || el.tagName === "BUTTON")
+      ? el
+      : null;
+  }
+
+  function closeAllDropdowns(exceptItem) {
+    dropdownItems.forEach(function (item) {
+      if (item === exceptItem) return;
+      item.classList.remove("dropdown-open");
+      item.classList.remove("dropdown-closed");
+      var trigger = getDropdownTrigger(item);
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function closeMobileNavs(exceptNav) {
+    document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
+      var targetId = btn.getAttribute("data-nav-toggle");
+      var nav = document.getElementById(targetId);
+      if (nav && nav !== exceptNav) {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  dropdownItems.forEach(function (item) {
+    var trigger = getDropdownTrigger(item);
+    var menu = item.querySelector(".nav-dropdown");
+    if (!trigger || !menu) return;
+
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+      var willOpen = !item.classList.contains("dropdown-open");
+      closeAllDropdowns(item);
+      item.classList.toggle("dropdown-open", willOpen);
+      item.classList.toggle("dropdown-closed", !willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    trigger.addEventListener("keydown", function (e) {
+      if (e.key === " ") {
+        e.preventDefault();
+        trigger.click();
+      }
+    });
+
+    item.addEventListener("mouseleave", function () {
+      item.classList.remove("dropdown-closed");
+    });
+  });
+
   document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var targetId = btn.getAttribute("data-nav-toggle");
       var nav = document.getElementById(targetId);
-      if (nav) {
-        var isOpen = nav.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(isOpen));
+      if (!nav) return;
+      var isOpen = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (!isOpen) {
+        closeAllDropdowns();
       }
     });
+  });
+
+  document
+    .querySelectorAll(".nav-dropdown a[href], .nav-link[href]")
+    .forEach(function (link) {
+      var parentItem = link.closest(".nav-item");
+      var isDropdownTrigger =
+        parentItem &&
+        dropdownItems.indexOf(parentItem) !== -1 &&
+        getDropdownTrigger(parentItem) === link;
+      if (isDropdownTrigger) return;
+
+      link.addEventListener("click", function () {
+        closeAllDropdowns();
+        closeMobileNavs();
+      });
+    });
+
+  // Dismiss open menus only when clicking outside the toggle button and menu area
+  document.addEventListener("click", function (e) {
+    dropdownItems.forEach(function (item) {
+      if (!item.contains(e.target)) {
+        item.classList.remove("dropdown-open");
+        item.classList.remove("dropdown-closed");
+        var trigger = getDropdownTrigger(item);
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
+      var targetId = btn.getAttribute("data-nav-toggle");
+      var nav = document.getElementById(targetId);
+      if (!nav || !nav.classList.contains("open")) return;
+      if (!btn.contains(e.target) && !nav.contains(e.target)) {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        closeAllDropdowns();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllDropdowns();
+      closeMobileNavs();
+    }
   });
 
   // Safe DOM-based client-side search suggest (no innerHTML injection)
