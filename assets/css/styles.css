@@ -156,11 +156,20 @@ img {
   color: #ffd180;
 }
 
+/* Sticky Top Shell (JCE Logo Header + Navigation Bar) */
+.top-sticky-shell {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Main Header */
 .site-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0;
+  padding: 10px 0;
 }
 
 .header-inner {
@@ -178,8 +187,8 @@ img {
 }
 
 .brand-logo {
-  width: 72px;
-  height: 72px;
+  width: 62px;
+  height: 62px;
   border-radius: 10px;
   background: #ffffff;
   object-fit: contain;
@@ -188,7 +197,7 @@ img {
 }
 
 .brand-title {
-  font-size: 1.72rem;
+  font-size: 1.56rem;
   font-weight: 700;
   color: var(--primary-dark);
   margin: 0 0 3px;
@@ -329,14 +338,12 @@ img {
   transform: translateY(-1px);
 }
 
-/* Unified Sticky Navigation Bar */
+/* Unified Navigation Bar (inside .top-sticky-shell) */
 .nav-strip {
   background: var(--primary);
   border-bottom: 3px solid var(--primary-deep);
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 900;
-  box-shadow: var(--shadow-sm);
 }
 
 .nav-strip-inner {
@@ -1983,26 +1990,52 @@ textarea.form-control {
     display: flex;
   }
 
+  .site-header {
+    padding: 6px 0;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
   .header-actions {
     width: 100%;
     align-items: stretch;
   }
 
   .brand-block {
-    align-items: flex-start;
+    align-items: center;
+    gap: 10px;
   }
 
   .brand-logo {
-    width: 58px;
-    height: 58px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    margin-bottom: 1px;
+  }
+
+  .brand-meta {
+    display: none;
+  }
+
+  .trust-badges {
+    margin-top: 2px;
   }
 
   .btn-call,
   .btn-email-top {
     flex: 1;
     justify-content: center;
-    font-size: 0.86rem;
-    padding: 10px 12px;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+
+  .btn-call small {
+    display: none;
   }
 
   .hero-slide-img-wrap,
@@ -2406,6 +2439,7 @@ textarea.form-control {
   color: var(--text);
 }
 
+:root[data-theme="dark"] .top-sticky-shell,
 :root[data-theme="dark"] .site-header,
 :root[data-theme="dark"] .hero-grid,
 :root[data-theme="dark"] .hero-slider-col,
@@ -2729,7 +2763,12 @@ textarea.form-control {
   flex-direction: column;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  scroll-margin-top: 76px;
+  scroll-margin-top: 158px;
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: 158px;
 }
 
 .sales-item-card:hover {
