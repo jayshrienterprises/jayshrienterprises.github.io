@@ -660,7 +660,7 @@
       if (prefersReducedMotion) return;
       slideTimer = setInterval(function () {
         showSlide(currentSlide + 1);
-      }, 5000);
+      }, 2800);
     }
 
     if (heroSliderCol) {
